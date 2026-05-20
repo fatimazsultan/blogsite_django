@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+</head>
+<body>
+    <h2>Welcome {{ request.user.username }}</h2>
+
+    <a href="{% url 'add_post' %}">Add New Post</a><br><br>
+    <a href="{% url 'logout' %}">Logout</a>
+    <br><br>
+
+    <h3>Your Posts:</h3>
+
+    {% for post in posts %}
+    <h4>{{ post.title }}</h4>
+    <p>{{ post.content }}</p>
+    <small>{{ post.created_at }}</small>
+    <br><br>
+
+    <a href="{% url 'edit_post' post.id %}">Edit</a><br><br>
+    <a href="{% url 'delete_post' post.id %}">Delete</a>
+    <br><br>
+
+    {% empty %}
+    <p>No posts found.</p>
+    {% endfor %}
+    
+</body>
+</html>
